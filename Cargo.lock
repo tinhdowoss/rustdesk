@@ -6746,7 +6746,7 @@ dependencies = [
 [[package]]
 name = "rdev"
 version = "0.5.0-2"
-source = "git+https://github.com/rustdesk-org/rdev#bfb285414f04be94a98063e645c334a9966758ea"
+source = "git+https://github.com/tinhdowoss/rdev?rev=8868172ac1ffa888cbcd46eb6f19edd363d389e5#8868172ac1ffa888cbcd46eb6f19edd363d389e5"
 dependencies = [
  "cocoa 0.24.1",
  "core-foundation 0.9.4",
@@ -6755,6 +6755,7 @@ dependencies = [
  "dispatch",
  "enum-map",
  "epoll",
+ "foreign-types 0.3.2",
  "inotify",
  "lazy_static",
  "libc",

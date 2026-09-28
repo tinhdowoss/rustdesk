@@ -696,6 +696,9 @@ fn should_block_relative_mouse_shortcut(key: Key, is_press: bool) -> bool {
     false
 }
 
+#[cfg(all(feature = "flutter", any(target_os = "macos", target_os = "windows")))]
+mod display_hotkey;
+
 fn start_grab_loop() {
     #[cfg(windows)]
     client::set_unicode_input_enabled(
@@ -771,6 +774,17 @@ fn start_grab_loop() {
 
             return res;
         };
+        #[cfg(all(feature = "flutter", any(target_os = "macos", target_os = "windows")))]
+        let display_hotkey_state = std::cell::RefCell::new(display_hotkey::State::default());
+        #[cfg(all(feature = "flutter", any(target_os = "macos", target_os = "windows")))]
+        let func = move |event: Event| {
+            display_hotkey::handle(
+                &mut display_hotkey_state.borrow_mut(),
+                event,
+                &try_handle_keyboard,
+            )
+        };
+        #[cfg(not(all(feature = "flutter", any(target_os = "macos", target_os = "windows"))))]
         let func = move |event: Event| match event.event_type {
             EventType::KeyPress(key) => try_handle_keyboard(event, key, true),
             EventType::KeyRelease(key) => try_handle_keyboard(event, key, false),

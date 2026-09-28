@@ -475,6 +475,26 @@ class FfiModel with ChangeNotifier {
         if (action is String) {
           parent.target?.shortcutModel.onTriggered(action);
         }
+      } else if (name == 'switch_display_hotkey') {
+        final target = parent.target;
+        final display = int.tryParse(evt['display'] ?? '');
+        if (target != null &&
+            display != null &&
+            display >= 0 &&
+            display < target.ffiModel.pi.displays.length &&
+            display != target.ffiModel.pi.currentDisplay) {
+          final pi = target.ffiModel.pi;
+          final separateWindows = pi.isSupportMultiDisplay &&
+              bind.sessionGetDisplaysAsIndividualWindows(
+                      sessionId: target.sessionId) ==
+                  'Y';
+          if (separateWindows) {
+            openMonitorInNewTabOrWindow(display, target.id, pi);
+          } else {
+            openMonitorInTheSameTab(display, target, pi,
+                updateCursorPos: false);
+          }
+        }
       } else {
         debugPrint('Event is not handled in the fixed branch: $name');
       }

@@ -794,6 +794,10 @@ fn start_grab_loop() {
         rdev::set_is_main_thread(false);
         #[cfg(target_os = "windows")]
         rdev::set_event_popup(false);
+        // Unikey, EVKey, OpenKey and similar hook the keyboard too. Let them see a
+        // press first, so their composed text (sent as Unicode packets) reaches us.
+        #[cfg(target_os = "windows")]
+        rdev::set_later_hooks_first(true);
         if let Err(error) = rdev::grab(func) {
             log::error!("rdev Error: {:?}", error)
         }
@@ -1087,6 +1091,12 @@ pub fn event_to_key_events(
     _lock_modes: Option<i32>,
 ) -> Vec<KeyEvent> {
     peer.retain(|c| !c.is_whitespace());
+
+    // Input-method text is not a key press: do not track it for release.
+    #[cfg(target_os = "macos")]
+    if let Some(evt) = crate::platform::macos::macos_unicode_key_event(event) {
+        return vec![evt];
+    }
 
     update_modifiers_state(event);
 
@@ -1416,11 +1426,6 @@ pub fn legacy_keyboard_mode(event: &Event, mut key_event: KeyEvent) -> Vec<KeyEv
 #[inline]
 pub fn map_keyboard_mode(_peer: &str, event: &Event, key_event: KeyEvent) -> Vec<KeyEvent> {
     if let Some(evt) = windows_peer_special_key(_peer, event) {
-        return vec![evt];
-    }
-
-    #[cfg(target_os = "macos")]
-    if let Some(evt) = crate::platform::macos::macos_unicode_key_event(event) {
         return vec![evt];
     }
 

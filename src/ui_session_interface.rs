@@ -1102,6 +1102,7 @@ impl<T: InvokeUiSession> Session<T> {
                     unicode: character.encode_utf16().collect(),
                     // is_dead: is not correct here, because flutter cannot detect deadcode for now.
                     is_dead: false,
+                    is_text: false,
                 })
             },
             platform_code,

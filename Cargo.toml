@@ -230,7 +230,7 @@ members = ["libs/scrap", "libs/hbb_common", "libs/base", "libs/enigo", "libs/cli
 exclude = ["vdi/host"]
 
 [patch."https://github.com/rustdesk-org/rdev"]
-rdev = { git = "https://github.com/tinhdowoss/rdev", rev = "8868172ac1ffa888cbcd46eb6f19edd363d389e5" }
+rdev = { git = "https://github.com/tinhdowoss/rdev", rev = "17fa338939f335e2e16c08f59abc11ac0fefad06" }
 
 # Patch libxdo-sys to use a stub implementation that doesn't require libxdo
 # This allows building and running on systems without libxdo installed (e.g., Wayland-only)
